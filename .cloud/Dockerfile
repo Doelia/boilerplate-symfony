@@ -68,7 +68,7 @@ COPY phpcs.xml.dist phpcs.xml.dist
 COPY phpstan.dist.neon phpstan.dist.neon
 
 # Lint / Analyse statique
-RUN ./vendor/bin/phpcs src -s
+RUN ./vendor/bin/phpcs -s
 RUN ./vendor/bin/phpstan analyse --memory-limit=1G --no-progress --error-format=table
 
 # Marqueur pour forcer la construction de ce stage si référencé
@@ -91,8 +91,8 @@ COPY --from=build_php /app /app
 RUN cp $PHP_INI_DIR/php.ini-production $PHP_INI_DIR/php.ini
 COPY php.ini $PHP_INI_DIR/conf.d/app.ini
 
+# Symfony 7.4 détecte nativement le mode worker FrankenPHP (APP_RUNTIME inutile)
 ENV FRANKENPHP_CONFIG="worker ./public/index.php"
-ENV APP_RUNTIME="Runtime\\FrankenPhpSymfony\\Runtime"
 
 ENV CADDY_GLOBAL_OPTIONS="auto_https off"
 ENV SERVER_NAME=":80"

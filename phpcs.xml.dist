@@ -20,6 +20,8 @@
     <file>src/</file>
     <file>tests/</file>
 
+    <exclude-pattern>config/reference.php</exclude-pattern>
+
      <rule ref="Generic.Files.LineLength">
             <properties>
                 <property name="lineLimit" value="160"/>

@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Tests\PHPStan\Rules;
 
 use PhpParser\Node;

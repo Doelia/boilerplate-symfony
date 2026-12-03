@@ -100,7 +100,7 @@ Lancer le serveur :
 symfony serve
 
 # Avec FrankenPHP
-APP_RUNTIME="Runtime\\FrankenPhpSymfony\\Runtime" frankenphp php-server --root=public -w public/index.php -l 127.0.0.1:8000 --watch="$(pwd)"
+frankenphp php-server --root=public -w public/index.php -l 127.0.0.1:8000 --watch="$(pwd)"
 ```
 
 ### Tests
