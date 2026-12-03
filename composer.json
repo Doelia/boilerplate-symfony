@@ -62,7 +62,7 @@
             "@auto-scripts"
         ],
         "check": [
-            "vendor/bin/phpcs src",
+            "vendor/bin/phpcs",
             "vendor/bin/phpstan analyse --memory-limit=1G",
             "php bin/phpunit"
         ]

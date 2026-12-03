@@ -63,7 +63,7 @@ class AttributeHttpTest extends WebTestCase
                 continue;
             }
 
-            $relativePath = str_replace($srcDir.'/', '\\App\\', $file->getPathname());
+            $relativePath = str_replace($srcDir . '/', '\\App\\', $file->getPathname());
             $className = str_replace(['/', '.php'], ['\\', ''], $relativePath);
             $rc = new \ReflectionClass($className);
 
@@ -109,7 +109,14 @@ class AttributeHttpTest extends WebTestCase
         }
 
         if (!$client->getResponse()->isSuccessful()) {
-            throw new \RuntimeException(sprintf("PreTest '%s' failed: %s %s => HTTP %d\n%s", $testAttr->preTest, $preRequest['method'], $preRequest['url'], $client->getResponse()->getStatusCode(), $client->getResponse()->getContent()));
+            throw new \RuntimeException(sprintf(
+                "PreTest '%s' failed: %s %s => HTTP %d\n%s",
+                $testAttr->preTest,
+                $preRequest['method'],
+                $preRequest['url'],
+                $client->getResponse()->getStatusCode(),
+                $client->getResponse()->getContent()
+            ));
         }
 
         return json_decode($client->getResponse()->getContent(), true) ?: null;
@@ -148,19 +155,19 @@ class AttributeHttpTest extends WebTestCase
             throw new \RuntimeException(sprintf('No #[Route] found on method %s::%s', $method->getDeclaringClass()->getName(), $method->getName()));
         }
         $methodPath = $methodRouteAttr[0]->newInstance()->path;
-        $methodPath = '/'.ltrim($methodPath, '/');
+        $methodPath = '/' . ltrim($methodPath, '/');
 
         // 3) Concaténer
-        $url = $classPath.$methodPath;
+        $url = $classPath . $methodPath;
 
         // 4) Remplacer les paramètres de chemin
         foreach ($testAttr->pathParams as $key => $value) {
-            $url = str_replace('{'.$key.'}', $value, $url);
+            $url = str_replace('{' . $key . '}', $value, $url);
         }
 
         // 5) Ajouter les query params
         foreach ($testAttr->queryParams as $key => $value) {
-            $url .= (false === strpos($url, '?') ? '?' : '&').urlencode($key).'='.urlencode($value);
+            $url .= (false === strpos($url, '?') ? '?' : '&') . urlencode($key) . '=' . urlencode($value);
         }
 
         // 6) Remplacer les placeholders dynamiques
@@ -182,7 +189,7 @@ class AttributeHttpTest extends WebTestCase
             [$username, $password] = $testAttr->basicAuth;
             $headers['PHP_AUTH_USER'] = $username;
             $headers['PHP_AUTH_PW'] = $password;
-            $headers['HTTP_AUTHORIZATION'] = 'Basic '.base64_encode("$username:$password");
+            $headers['HTTP_AUTHORIZATION'] = 'Basic ' . base64_encode("$username:$password");
         }
 
         if (null !== $testAttr->headers) {
@@ -210,7 +217,7 @@ class AttributeHttpTest extends WebTestCase
                 if (is_array($value) && array_key_exists($part, $value)) {
                     $value = $value[$part];
                 } else {
-                    throw new \RuntimeException("Placeholder {{{$path}}} not found in context: ".json_encode($context));
+                    throw new \RuntimeException("Placeholder {{{$path}}} not found in context: " . json_encode($context));
                 }
             }
 

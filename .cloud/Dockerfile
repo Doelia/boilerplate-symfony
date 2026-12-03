@@ -68,7 +68,7 @@ COPY phpcs.xml.dist phpcs.xml.dist
 COPY phpstan.dist.neon phpstan.dist.neon
 
 # Lint / Analyse statique
-RUN ./vendor/bin/phpcs src -s
+RUN ./vendor/bin/phpcs -s
 RUN ./vendor/bin/phpstan analyse --memory-limit=1G --no-progress --error-format=table
 
 # Marqueur pour forcer la construction de ce stage si référencé
