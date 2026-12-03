@@ -91,8 +91,8 @@ COPY --from=build_php /app /app
 RUN cp $PHP_INI_DIR/php.ini-production $PHP_INI_DIR/php.ini
 COPY php.ini $PHP_INI_DIR/conf.d/app.ini
 
+# Symfony 7.4 détecte nativement le mode worker FrankenPHP (APP_RUNTIME inutile)
 ENV FRANKENPHP_CONFIG="worker ./public/index.php"
-ENV APP_RUNTIME="Runtime\\FrankenPhpSymfony\\Runtime"
 
 ENV CADDY_GLOBAL_OPTIONS="auto_https off"
 ENV SERVER_NAME=":80"
